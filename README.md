@@ -15,3 +15,7 @@ javac -d out src/model/*.java src/strategy/*.java src/core/*.java src/api/*.java
 java -cp out api.TelemetriaServer
 ```
 Acesse `http://localhost:8085` no navegador.
+
+## Proteção de Bateria LiPo 2S
+- O controlador monitoriza automaticamente a tensão da bateria e sinaliza ateriaCritica: true quando abaixo de **6.80 V**.
+
