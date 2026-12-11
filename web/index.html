@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador & Telemetria Robô 4WD • Java POO</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 2rem; max-width: 900px; margin: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.1rem; }
+    .card span { font-size: 0.78rem; color: #64748b; display: block; margin-bottom: 0.3rem; }
+    .card strong { font-size: 1.4rem; font-family: monospace; }
+    button { background: #0f172a; color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 8px; cursor: pointer; margin-right: 0.5rem; margin-bottom: 0.5rem; font-weight: 600; }
+    button.sec { background: #059669; }
+  </style>
+</head>
+<body>
+  <h1>Telemetria & Cinemática — Robô 4WD (Java)</h1>
+  <p>Modo Ativo: <strong id="modo">...</strong></p>
+  <div>
+    <button onclick="setModo('LINHA')">Modo Seguidor de Linha (PID)</button>
+    <button onclick="setModo('OBSTACULO')">Modo Desvio Ultrassom</button>
+    <button class="sec" onclick="setModo('RECARREGAR')">Recarregar Bateria 2S</button>
+  </div>
+  <div class="grid">
+    <div class="card"><span>Ultrassom Frontal</span><strong id="dist">-- cm</strong></div>
+    <div class="card"><span>Erro Linha IR</span><strong id="erro">--</strong></div>
+    <div class="card"><span>Bateria LiPo 2S</span><strong id="bat">-- V</strong></div>
+    <div class="card"><span>PWM Esq / Dir</span><strong id="pwm">-- / --</strong></div>
+  </div>
+  <script>
+    async function atualizar() {
+      const r = await fetch('/api/telemetria');
+      const d = await r.json();
+      document.getElementById('modo').textContent = d.modo;
+      document.getElementById('dist').textContent = d.telemetria.distanciaCm + ' cm';
+      document.getElementById('erro').textContent = d.telemetria.erroLinha;
+      document.getElementById('bat').textContent = d.telemetria.tensaoBateria + ' V';
+      document.getElementById('pwm').textContent = d.telemetria.pwmEsquerdo + ' / ' + d.telemetria.pwmDireito;
+    }
+    async function setModo(tipo) {
+      await fetch('/api/modo?tipo=' + tipo);
+      atualizar();
+    }
+    setInterval(atualizar, 1000);
+    atualizar();
+  </script>
+</body>
+</html>
