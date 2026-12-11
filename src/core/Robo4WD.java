@@ -1,4 +1,4 @@
-package core;
+﻿package core;
 
 import model.SensorLeitura;
 import strategy.ModoDesvioObstaculo;
@@ -42,7 +42,8 @@ public class Robo4WD {
 
         SensorLeitura leitura = modoAtual.calcularPasso(distancia, erroLinha, bateria);
         return String.format(Locale.US,
-            "{\"modo\":\"%s\",\"ultimoComando\":\"%s\",\"telemetria\":%s}",
-            modoAtual.getNome(), ultimoComando, leitura.toJson());
+            "{\"modo\":\"%s\",\"ultimoComando\":\"%s\",\"bateriaCritica\":%b,\"telemetria\":%s}",
+            modoAtual.getNome(), ultimoComando, (bateria < 6.80), leitura.toJson());
     }
 }
+
