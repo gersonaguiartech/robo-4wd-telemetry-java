@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador & Telemetria Robô 4WD • Java POO</title>
+  <title>Simulador & Telemetria RobÃ´ 4WD â€¢ Java POO</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 2rem; max-width: 900px; margin: auto; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
@@ -15,7 +15,7 @@
   </style>
 </head>
 <body>
-  <h1>Telemetria & Cinemática — Robô 4WD (Java)</h1>
+  <h1>Telemetria & CinemÃ¡tica â€” RobÃ´ 4WD (Java)</h1>
   <p>Modo Ativo: <strong id="modo">...</strong></p>
   <div>
     <button onclick="setModo('LINHA')">Modo Seguidor de Linha (PID)</button>
@@ -35,7 +35,7 @@
       document.getElementById('modo').textContent = d.modo;
       document.getElementById('dist').textContent = d.telemetria.distanciaCm + ' cm';
       document.getElementById('erro').textContent = d.telemetria.erroLinha;
-      document.getElementById('bat').textContent = d.telemetria.tensaoBateria + ' V';
+      const batEl = document.getElementById('bat'); batEl.textContent = d.telemetria.tensaoBateria + ' V' + (d.bateriaCritica ? ' (CRITICA)' : ''); batEl.style.color = d.bateriaCritica ? '#dc2626' : '#0f172a';
       document.getElementById('pwm').textContent = d.telemetria.pwmEsquerdo + ' / ' + d.telemetria.pwmDireito;
     }
     async function setModo(tipo) {
@@ -47,3 +47,4 @@
   </script>
 </body>
 </html>
+
