@@ -9,8 +9,9 @@ import java.util.Random;
 
 public class Robo4WD {
     private ModoNavegacao modoAtual;
-    private double bateria = 8.35; // Bateria 2S LiPo cheia
+    private double bateria = 8.35;
     private double distancia = 65.0;
+    private double odometroCm = 0.0;
     private int erroLinha = 0;
     private String ultimoComando = "AUTO";
     private final Random random = new Random();
@@ -32,6 +33,8 @@ public class Robo4WD {
         this.ultimoComando = cmd.toUpperCase();
         if ("RECARREGAR".equalsIgnoreCase(cmd)) {
             this.bateria = 8.40;
+        } else if ("ZERAR_ODOMETRO".equalsIgnoreCase(cmd)) {
+            this.odometroCm = 0.0;
         }
     }
 
@@ -41,9 +44,11 @@ public class Robo4WD {
         bateria = Math.max(6.40, bateria - 0.005);
 
         SensorLeitura leitura = modoAtual.calcularPasso(distancia, erroLinha, bateria);
+        double velocidadeCms = Math.round((bateria / 8.40) * 42.5 * 10.0) / 10.0;
+        odometroCm += velocidadeCms;
+
         return String.format(Locale.US,
-            "{\"modo\":\"%s\",\"ultimoComando\":\"%s\",\"bateriaCritica\":%b,\"telemetria\":%s}",
-            modoAtual.getNome(), ultimoComando, (bateria < 6.80), leitura.toJson());
+            "{\"modo\":\"%s\",\"ultimoComando\":\"%s\",\"bateriaCritica\":%b,\"velocidadeCms\":%.1f,\"odometroCm\":%.1f,\"telemetria\":%s}",
+            modoAtual.getNome(), ultimoComando, (bateria < 6.80), velocidadeCms, odometroCm, leitura.toJson());
     }
 }
-
