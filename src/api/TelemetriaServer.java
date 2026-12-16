@@ -1,4 +1,4 @@
-package api;
+﻿package api;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -45,8 +45,8 @@ public class TelemetriaServer {
         String query = ex.getRequestURI().getQuery();
         if (query != null && query.contains("tipo=")) {
             String tipo = query.split("tipo=")[1].split("&")[0];
-            if ("RECARREGAR".equalsIgnoreCase(tipo)) {
-                robo.executarComandoManual("RECARREGAR");
+            if ("RECARREGAR".equalsIgnoreCase(tipo) || "ZERAR_ODOMETRO".equalsIgnoreCase(tipo)) {
+                robo.executarComandoManual(tipo);
             } else {
                 robo.alternarModo(tipo);
             }
@@ -54,3 +54,4 @@ public class TelemetriaServer {
         handleTelemetria(ex);
     }
 }
+
