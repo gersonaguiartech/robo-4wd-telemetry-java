@@ -3,30 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador & Telemetria RobÃ´ 4WD â€¢ Java POO</title>
+  <title>Simulador & Telemetria Robô 4WD • Java POO</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 2rem; max-width: 900px; margin: auto; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; padding: 2rem; max-width: 960px; margin: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.1rem; }
     .card span { font-size: 0.78rem; color: #64748b; display: block; margin-bottom: 0.3rem; }
-    .card strong { font-size: 1.4rem; font-family: monospace; }
+    .card strong { font-size: 1.35rem; font-family: monospace; }
     button { background: #0f172a; color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 8px; cursor: pointer; margin-right: 0.5rem; margin-bottom: 0.5rem; font-weight: 600; }
     button.sec { background: #059669; }
+    button.out { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
   </style>
 </head>
 <body>
-  <h1>Telemetria & CinemÃ¡tica â€” RobÃ´ 4WD (Java)</h1>
+  <h1>Telemetria & Cinemática — Robô 4WD (Java)</h1>
   <p>Modo Ativo: <strong id="modo">...</strong></p>
   <div>
     <button onclick="setModo('LINHA')">Modo Seguidor de Linha (PID)</button>
     <button onclick="setModo('OBSTACULO')">Modo Desvio Ultrassom</button>
     <button class="sec" onclick="setModo('RECARREGAR')">Recarregar Bateria 2S</button>
+    <button class="out" onclick="setModo('ZERAR_ODOMETRO')">Zerar Odómetro</button>
   </div>
   <div class="grid">
     <div class="card"><span>Ultrassom Frontal</span><strong id="dist">-- cm</strong></div>
     <div class="card"><span>Erro Linha IR</span><strong id="erro">--</strong></div>
     <div class="card"><span>Bateria LiPo 2S</span><strong id="bat">-- V</strong></div>
     <div class="card"><span>PWM Esq / Dir</span><strong id="pwm">-- / --</strong></div>
+    <div class="card"><span>Velocidade</span><strong id="vel">-- cm/s</strong></div>
+    <div class="card"><span>Odómetro Total</span><strong id="odo">-- cm</strong></div>
   </div>
   <script>
     async function atualizar() {
@@ -35,8 +39,12 @@
       document.getElementById('modo').textContent = d.modo;
       document.getElementById('dist').textContent = d.telemetria.distanciaCm + ' cm';
       document.getElementById('erro').textContent = d.telemetria.erroLinha;
-      const batEl = document.getElementById('bat'); batEl.textContent = d.telemetria.tensaoBateria + ' V' + (d.bateriaCritica ? ' (CRITICA)' : ''); batEl.style.color = d.bateriaCritica ? '#dc2626' : '#0f172a';
+      const batEl = document.getElementById('bat');
+      batEl.textContent = d.telemetria.tensaoBateria + ' V' + (d.bateriaCritica ? ' (CRITICA)' : '');
+      batEl.style.color = d.bateriaCritica ? '#dc2626' : '#0f172a';
       document.getElementById('pwm').textContent = d.telemetria.pwmEsquerdo + ' / ' + d.telemetria.pwmDireito;
+      document.getElementById('vel').textContent = d.velocidadeCms + ' cm/s';
+      document.getElementById('odo').textContent = d.odometroCm + ' cm';
     }
     async function setModo(tipo) {
       await fetch('/api/modo?tipo=' + tipo);
@@ -47,4 +55,3 @@
   </script>
 </body>
 </html>
-

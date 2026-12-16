@@ -19,3 +19,7 @@ Acesse `http://localhost:8085` no navegador.
 ## Proteção de Bateria LiPo 2S
 - O controlador monitoriza automaticamente a tensão da bateria e sinaliza ateriaCritica: true quando abaixo de **6.80 V**.
 
+
+## Odometria e Cinemática
+- Calcula velocidade linear estimada (elocidadeCms) proporcional à tensão da bateria LiPo 2S e acumula a distância percorrida (odometroCm) com opção de reset via API (Closes #3).
+
